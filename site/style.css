@@ -47,8 +47,6 @@ h3 { font-size: 1.1rem; font-weight: 600; }
 .lang a:hover { opacity: 1; }
 .lang a[aria-current="page"] { opacity: 1; border-color: var(--blue); }
 .lang svg { display: block; border-radius: 3px; box-shadow: 0 0 0 1px rgba(26, 29, 46, .15); }
-.gh { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: .92rem; }
-.gh:hover { background: var(--blue); }
 nav { display: flex; gap: 22px; }
 nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; }
 nav a:hover { color: var(--blue); }
@@ -129,10 +127,18 @@ nav a:hover { color: var(--blue); }
 .why div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
 .why dt { font-weight: 650; margin-bottom: 6px; }
 .why dd { margin: 0; color: var(--grey); font-size: .95rem; }
+.why div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .foot { border-top: 1px solid var(--line); padding: 26px 0; }
 .credit { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; font-size: .85rem; color: var(--grey); }
 .credit strong { color: var(--ink); font-weight: 600; }
+.cta-band { background: var(--blue-light); }
+.cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.cta-inner h2 { margin: 0 0 8px; }
+.cta-inner .sub { margin: 0; }
+.btn-cta { display: inline-flex; align-items: center; padding: 14px 22px; border-radius: 10px; background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; }
+.btn-cta:hover { background: var(--ink); }
+.credit a { color: var(--ink); font-weight: 600; }
 .foot-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .9rem; }
 
 /* Tablet en telefoon */
@@ -149,6 +155,4 @@ nav a:hover { color: var(--blue); }
   .mock-logo { display: none; }
   .mock-side button { flex: none; white-space: nowrap; }
   .top-right { gap: 10px; }
-  .gh span { display: none; }
-  .gh { padding: 8px 10px; }
 }
