@@ -11,6 +11,7 @@
   <meta name="theme-color" content="#1A1D2E">
   <link rel="icon" href="webcraft.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="app.js"></script>
   <link rel="alternate" hreflang="en" href="./">
   <link rel="alternate" hreflang="nl" href="nl/">
 </head>
@@ -20,146 +21,121 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="./" aria-label="Webcraft CMS, back to the top">
-        <img src="webcraft.svg" alt="" width="36" height="36">
+        <img src="webcraft.svg" alt="" width="34" height="34">
         <span class="wordmark">Web<span>craft</span> <small class="cms">CMS</small></span>
       </a>
       <div class="top-right">
         <nav aria-label="Main menu">
           <a href="#what">What it does</a>
-          <a href="#how">How it works</a>
+          <a href="#story">How it works</a>
           <a href="#why">Why Webcraft CMS</a>
         </nav>
-<div class="lang" role="group" aria-label="Language"><a href="./" hreflang="en" lang="en" title="English" aria-current="page"><svg viewBox="0 0 60 30" width="26" height="16" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span class="sr">English</span></a><a href="./nl/" hreflang="nl" lang="nl" title="Nederlands"><svg viewBox="0 0 9 6" width="26" height="16" aria-hidden="true"><rect width="9" height="6" fill="#21468B"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#AE1C28"/></svg><span class="sr">Nederlands</span></a></div>
+        <div class="lang" role="group" aria-label="Language"><a href="./" hreflang="en" lang="en" title="English" aria-current="page"><svg viewBox="0 0 60 30" width="26" height="16" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span class="sr">English</span></a><a href="nl/" hreflang="nl" lang="nl" title="Nederlands"><svg viewBox="0 0 9 6" width="26" height="16" aria-hidden="true"><rect width="9" height="6" fill="#21468B"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#AE1C28"/></svg><span class="sr">Nederlands</span></a></div>
       </div>
     </div>
+    <div class="progress" aria-hidden="true"></div>
   </header>
 
   <main id="content">
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Website editing for small businesses</p>
-          <h1>Update your own website. <span>Without the hassle.</span></h1>
-          <p class="lead">Webcraft CMS is the editor behind your website. Change a price on the menu, your opening hours or add a new page yourself – a minute later it’s live.</p>
-          <ul class="checks">
-            <li>No WordPress, no plugins, no updates</li>
-            <li>Works on your computer, tablet and phone</li>
-            <li>Fast and secure, no cookies or tracking</li>
-          </ul>
-        </div>
-
-        <!-- Example of the editor (made-up restaurant, no real customer data) -->
-        <figure class="mock" data-mock aria-label="Interactive example of the Webcraft CMS editor. Click the menu on the left.">
-          <div class="mock-side">
-            <div class="mock-logo"><img src="webcraft.svg" alt="" width="22" height="22"> Restaurant</div>
-            <button type="button" data-panel="dash" aria-pressed="false">Dashboard</button><button type="button" data-panel="menu" class="on" aria-pressed="true">Menu</button><button type="button" data-panel="cats" aria-pressed="false">Menu categories</button><button type="button" data-panel="hours" aria-pressed="false">Opening hours</button><button type="button" data-panel="pages" aria-pressed="false">Pages</button>
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="pill" data-reveal><span class="pill-dot"></span>Website editing for small businesses</p>
+        <h1>
+          <span class="sr">Change your menu, prices, opening hours and photos yourself.</span>
+          <span class="h1-vis" aria-hidden="true">
+            <span class="line"><span>Change</span></span>
+            <span class="line"><span class="swap" data-words="your menu|your prices|opening hours|your photos|your website">your menu</span></span>
+            <span class="line"><span>yourself.</span></span>
+          </span>
+        </h1>
+        <div class="hero-bottom">
+          <p class="lead" data-reveal>Webcraft CMS is the editor behind your website. Click, type, publish – a minute later it’s live. No WordPress, no plugins, no updates.</p>
+          <div class="hero-actions" data-reveal>
+            <a class="btn btn-blue magnet" href="#story"><span>See it work</span><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn-ghost magnet" href="https://lvemedia.nl/contact"><span>Contact LVE Media</span><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
-          <div class="mock-main">
-            <section class="mock-panel" data-id="dash" hidden>
-              <div class="mock-title">Dashboard</div>
-              <p class="mock-muted">Welcome back! What would you like to do?</p>
-              <div class="mock-tiles"><div class="mock-tile"><strong>Menu</strong><small>64 dishes</small></div><div class="mock-tile"><strong>Opening hours</strong><small>Edit</small></div><div class="mock-tile"><strong>Holiday & notice</strong><small>Edit</small></div><div class="mock-tile"><strong>Pages</strong><small>6 pages</small></div></div>
-              <div class="mock-sub">Recent changes</div>
-              <ul class="mock-list plain"><li>Dish “Chicken satay” updated · 2 min ago</li><li>Opening hours updated · yesterday</li></ul>
-            </section>
-            <section class="mock-panel" data-id="menu">
-              <div class="mock-title">Chicken satay</div>
-              <div class="mock-row">
-                <div class="mock-field"><label>Number</label><div class="mock-input">42</div></div>
-                <div class="mock-field"><label>Price</label><div class="mock-input">€ 14.50</div></div>
-              </div>
-              <div class="mock-field"><label>Category on the menu</label><div class="mock-input mock-select">Chicken dishes</div></div>
-              <div class="mock-field"><label>Description</label><div class="mock-input">With peanut sauce, fried rice or noodles</div></div>
-              <div class="mock-tags"><span>Spicy</span></div>
-              <div class="mock-btn">Save and publish</div>
-            </section>
-            <section class="mock-panel" data-id="cats" hidden>
-              <div class="mock-title">Menu categories</div>
-              <ul class="mock-list"><li><span class="mock-arrows" aria-hidden="true">↑↓</span>Starters</li><li><span class="mock-arrows" aria-hidden="true">↑↓</span>Soups</li><li><span class="mock-arrows" aria-hidden="true">↑↓</span>Chicken dishes</li><li><span class="mock-arrows" aria-hidden="true">↑↓</span>Vegetarian</li><li><span class="mock-arrows" aria-hidden="true">↑↓</span>Kids’ menu</li></ul>
-              <div class="mock-ghost">+ Add category</div>
-            </section>
-            <section class="mock-panel" data-id="hours" hidden>
-              <div class="mock-title">Opening hours</div>
-              <ul class="mock-list hours"><li><span>Monday</span><span class="closed">Closed</span></li><li><span>Tuesday</span><span>15:30 – 20:00</span></li><li><span>Wednesday</span><span>15:30 – 20:00</span></li><li><span>Thursday</span><span>15:30 – 20:00</span></li><li><span>Friday</span><span>12:00 – 20:00</span></li><li><span>Weekend</span><span>12:00 – 20:00</span></li></ul>
-              <div class="mock-btn">Save and publish</div>
-            </section>
-            <section class="mock-panel" data-id="pages" hidden>
-              <div class="mock-title">Pages</div>
-              <ul class="mock-list hours"><li><span>Home</span><span class="badge">Online</span></li><li><span>Menu</span><span class="badge">Online</span></li><li><span>Catering</span><span class="badge">Online</span></li><li><span>Christmas menu</span><span class="badge draft">Draft</span></li></ul>
-              <div class="mock-ghost">+ New page</div>
-            </section>
+        </div>
+        <ul class="checks" data-reveal><li>No WordPress, no plugins, no updates</li><li>Works on your computer, tablet and phone</li><li>Fast and secure, no cookies or tracking</li></ul>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </section>
+
+    <section class="ticker" aria-label="No WordPress, No plugins, No updates, No cookies">
+      <div class="tick-row" data-dir="-1"><div class="tick-track"><div class="tick-set"><span class="fill">No WordPress</span><i aria-hidden="true">✦</i><span class="out">No plugins</span><i aria-hidden="true">✦</i><span class="fill">No updates</span><i aria-hidden="true">✦</i><span class="out">No cookies</span><i aria-hidden="true">✦</i></div><div class="tick-set" aria-hidden="true"><span class="fill">No WordPress</span><i aria-hidden="true">✦</i><span class="out">No plugins</span><i aria-hidden="true">✦</i><span class="fill">No updates</span><i aria-hidden="true">✦</i><span class="out">No cookies</span><i aria-hidden="true">✦</i></div></div></div>
+      <div class="tick-row" data-dir="1"><div class="tick-track"><div class="tick-set"><span class="out">Click</span><i aria-hidden="true">✦</i><span class="fill">Type</span><i aria-hidden="true">✦</i><span class="out">Publish</span><i aria-hidden="true">✦</i><span class="fill">Done</span><i aria-hidden="true">✦</i></div><div class="tick-set" aria-hidden="true"><span class="out">Click</span><i aria-hidden="true">✦</i><span class="fill">Type</span><i aria-hidden="true">✦</i><span class="out">Publish</span><i aria-hidden="true">✦</i><span class="fill">Done</span><i aria-hidden="true">✦</i></div></div></div>
+    </section>
+
+    <section id="story" class="story" data-step="1">
+      <div class="story-pin">
+        <div class="wrap story-grid">
+          <div class="story-text">
+            <p class="eyebrow">Live editing</p>
+            <h2>Click it. Type it. <em>It’s live.</em></h2>
+            <p class="sub">You edit right on your own website. You can’t break the design – you only change what’s meant to change.</p>
+            <ol class="story-steps"><li data-s="1"><span class="step-n">01</span><div><h3>Click</h3><p>Click any text, price or photo on your website.</p></div></li><li data-s="2"><span class="step-n">02</span><div><h3>Type</h3><p>Type the new price. You see the result before you save.</p></div></li><li data-s="3"><span class="step-n">03</span><div><h3>Publish</h3><p>Click “Save and publish”. Within a minute it’s on your website.</p></div></li></ol>
+            <div class="story-bar" aria-hidden="true"><i></i></div>
           </div>
-          <figcaption>Try it: click the menu on the left. (The real editor is currently in Dutch.)</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="what" class="section">
-      <div class="wrap">
-        <h2>What you can do yourself</h2>
-        <p class="sub">Everything that changes often, you update yourself. The design of the site always stays tidy.</p>
-        <div class="cards">
-          <article class="card">
-            <h3>Menu and products</h3>
-            <p>Add dishes or products, change prices and put categories in the right order.</p>
-          </article>
-          <article class="card">
-            <h3>Opening hours</h3>
-            <p>Hours per day, public holidays and single closed days. The website shows by itself whether you’re open right now.</p>
-          </article>
-          <article class="card">
-            <h3>Holidays and notices</h3>
-            <p>Enter the dates and a notice appears three weeks ahead – and disappears again afterwards.</p>
-          </article>
-          <article class="card">
-            <h3>Pages and photos</h3>
-            <p>Create new pages, format text and add photos. Choose yourself what appears in the menu.</p>
-          </article>
-          <article class="card">
-            <h3>Downloads</h3>
-            <p>Upload a new takeaway menu or flyer as a PDF. Visitors always get the latest one.</p>
-          </article>
-          <article class="card">
-            <h3>Several editors</h3>
-            <p>Every team member logs in with their own account. Removing someone takes one click.</p>
-          </article>
+          <figure class="browser" role="img" aria-label="Example: changing a price on a website">
+            <div class="b-top"><i></i><i></i><i></i><span class="b-url">bistro-lumen.nl</span><span class="b-live">Live</span></div>
+            <div class="b-site">
+              <div class="b-hero"><strong>Bistro Lumen</strong><span>Fresh every day</span></div>
+              <div class="b-menu"><h4>Menu</h4><ul><li class="d-hot"><span>Chicken satay</span><span class="d-dots"></span><span class="d-price" data-from="€ 12.95" data-to="€ 14.50"><b class="d-tag">Price</b><span data-story-price>€ 12.95</span></span></li><li><span>Vegetable curry</span><span class="d-dots"></span><span class="d-price">€ 11.50</span></li><li><span>Fried rice special</span><span class="d-dots"></span><span class="d-price">€ 13.75</span></li></ul></div>
+            </div>
+            <div class="b-panel">
+              <strong>Price</strong>
+              <div class="b-input"><span data-story-input>€ 12.95</span></div>
+              <div class="b-save">Save and publish</div>
+            </div>
+            <div class="b-cursor"></div>
+            <div class="b-toast">✓ Saved – live within a minute</div>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section id="how" class="section alt">
+    <section class="how">
       <div class="wrap">
-        <h2>How it works</h2>
-        <ol class="steps">
-          <li><strong>Log in</strong><span>At <em>yoursite</em>/admin you log in with your email address. You get a code by email from <em>noreply@notify.cloudflare.com</em>. Add this address to your safe senders, so the email doesn’t end up in your spam.</span></li>
-          <li><strong>Edit</strong><span>Fill in the form. The editor checks your input – a date with the wrong year, or a closing time before the opening time.</span></li>
-          <li><strong>Publish</strong><span>Click “Save and publish”. Within a minute it’s on your website.</span></li>
-        </ol>
+        <h2 data-reveal>From login to live</h2>
+        <ol class="how-list"><li data-reveal><span class="how-n" aria-hidden="true">1</span><h3>Log in</h3><p>At <em>yoursite</em>/admin you log in with your email address. You get a code by email from <em>noreply@notify.cloudflare.com</em>. Add this address to your safe senders, so the email doesn’t end up in your spam.</p></li><li data-reveal><span class="how-n" aria-hidden="true">2</span><h3>Edit</h3><p>Fill in the form. The editor checks your input – a date with the wrong year, or a closing time before the opening time.</p></li><li data-reveal><span class="how-n" aria-hidden="true">3</span><h3>Publish</h3><p>Click “Save and publish”. Within a minute it’s on your website.</p></li></ol>
       </div>
     </section>
 
-    <section id="why" class="section">
-      <div class="wrap two">
+    <section id="what" class="what">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Everything that changes often</p>
+        <h2 data-reveal>What you can do <em>yourself</em></h2>
+        <p class="sub" data-reveal>Everything that changes often, you update yourself. The design of the site always stays tidy.</p>
+        <div class="bento"><article class="tile t-menu" data-reveal><div class="tile-vis" aria-hidden="true"><ul class="v-menu"><li><span>Spring rolls</span><b>€ 5.50</b></li><li><span>Chicken satay</span><b>€ 14.50</b></li><li><span>Vegetable curry</span><b>€ 11.50</b></li><li><span>Fried rice special</span><b>€ 13.75</b></li></ul></div><h3>Menu and products</h3><p>Add dishes or products, change prices and put categories in the right order.</p></article><article class="tile t-hours" data-reveal><div class="tile-vis" aria-hidden="true"><div class="v-hours"><span class="v-dot"></span><b>Open now</b><small>Today · 12:00 – 20:00</small><div class="v-week"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div><h3>Opening hours</h3><p>Hours per day, public holidays and single closed days. The website shows by itself whether you’re open right now.</p></article><article class="tile t-notice" data-reveal><div class="tile-vis" aria-hidden="true"><div class="v-notice"><div class="v-bar">Closed 24 – 26 December</div><div class="v-lines"><i></i><i></i><i></i></div></div></div><h3>Holidays and notices</h3><p>Enter the dates and a notice appears three weeks ahead – and disappears again afterwards.</p></article><article class="tile t-pages" data-reveal><div class="tile-vis" aria-hidden="true"><div class="v-photos"><i></i><i></i><i></i></div></div><h3>Pages and photos</h3><p>Create new pages, format text and add photos. Choose yourself what appears in the menu.</p></article><article class="tile t-down" data-reveal><div class="tile-vis" aria-hidden="true"><div class="v-pdf"><span class="v-doc">PDF</span><small>Takeaway-menu.pdf</small><span class="v-arrow">↓</span></div></div><h3>Downloads</h3><p>Upload a new takeaway menu or flyer as a PDF. Visitors always get the latest one.</p></article><article class="tile t-vers" data-reveal><div class="tile-vis" aria-hidden="true"><ul class="v-vers"><li><span>Price updated · 2 min ago</span></li><li><span>Opening hours · yesterday</span><b>Restore</b></li><li><span>New page · last week</span><b>Restore</b></li></ul></div><h3>Everything saved</h3><p>Every change is kept, with who made it and when. An older version can always be brought back.</p></article><article class="tile t-users" data-reveal><div class="tile-vis" aria-hidden="true"><div class="v-users"><i>LS</i><i>MV</i><i>JK</i><i>+2</i></div></div><h3>Several editors</h3><p>Every team member logs in with their own account. Removing someone takes one click.</p></article><article class="tile t-backup" data-reveal><div class="tile-vis" aria-hidden="true"><div class="v-zip"><span>ZIP</span></div></div><h3>Your content is yours</h3><p>Download a backup of all your content as a zip file at any time. So you can always move on, even with another provider.</p></article></div>
+        <div class="stats" role="list" aria-label="Webcraft CMS in numbers"><div role="listitem" data-reveal><strong><span data-count="1">1</span><small>min</small></strong><span>from save to live</span></div><div role="listitem" data-reveal><strong><span data-count="50">50</span></strong><span>previous versions kept</span></div><div role="listitem" data-reveal><strong><span data-count="0">0</span></strong><span>plugins to update</span></div><div role="listitem" data-reveal><strong><span data-count="100">100</span><small>%</small></strong><span>your own content</span></div></div>
+      </div>
+    </section>
+
+    <section id="why" class="why">
+      <div class="wrap why-grid">
         <div>
-          <h2>Why Webcraft CMS</h2>
-          <p class="sub">A website that just keeps working, without you having to look after it.</p>
+          <p class="eyebrow" data-reveal>Why Webcraft CMS</p>
+          <h2 data-reveal>Choose your <em>Monday morning.</em></h2>
+          <p class="sub" data-reveal>A website that just keeps working, without you having to look after it.</p>
+          <button type="button" class="switch" role="switch" aria-checked="true" aria-label="Show the difference with WordPress" hidden>
+            <span class="sw-opt sw-wp">WordPress</span><span class="sw-opt sw-wc">Webcraft CMS</span><span class="sw-knob"></span>
+          </button>
         </div>
-        <dl class="why">
-          <div><dt>Fast</dt><dd>Your website consists of ready-made pages on a worldwide network. No slow server, no database.</dd></div>
-          <div><dt>Secure</dt><dd>There’s no server or database to hack, unlike WordPress. Only people you give access can change anything.</dd></div>
-          <div><dt>No maintenance</dt><dd>No updates, no plugins going out of date, no security holes to keep track of.</dd></div>
-          <div><dt>Everything saved</dt><dd>Every change is kept, with who made it and when. An older version can always be brought back.</dd></div>
-          <div><dt>Your content is yours</dt><dd>Download a backup of all your content as a zip file at any time. So you can always move on, even with another provider.</dd></div>
-        </dl>
+        <div class="compare" data-side="wc">
+          <div class="cmp cmp-wp"><h3>WordPress</h3><ul><li>Plugins and themes to update</li><li>Security patches to keep up with</li><li>A server and database that can be hacked</li><li>Backups through yet another plugin</li></ul></div>
+          <div class="cmp cmp-wc"><h3>Webcraft CMS</h3><ul><li>Nothing to update</li><li>No server or database to hack</li><li>Ready-made pages on a worldwide network: fast</li><li>Every change saved, backup as ZIP any time</li></ul></div>
+        </div>
       </div>
     </section>
-    <section class="section cta-band">
+
+    <section class="cta">
+      <div class="cta-bg" aria-hidden="true"><span>Webcraft CMS · Webcraft CMS · Webcraft CMS · </span></div>
       <div class="wrap cta-inner">
-        <div>
-          <h2>Interested?</h2>
-          <p class="sub">Get in touch through LVE Media. We’re happy to show you how it works.</p>
-        </div>
-        <a class="btn-cta" href="https://lvemedia.nl/contact">Contact LVE Media</a>
+        <p class="eyebrow" data-reveal>Interested?</p>
+        <h2 data-reveal>Let’s keep it <em>simple.</em></h2>
+        <p class="sub" data-reveal>Get in touch through LVE Media. We’re happy to show you how it works.</p>
+        <a class="btn btn-paper magnet" href="https://lvemedia.nl/contact" data-reveal><span>Contact LVE Media</span><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </section>
   </main>
@@ -171,6 +147,5 @@
     </div>
     <p class="wrap credit">© 2026 Webcraft CMS · Webcraft CMS is developed by <a href="https://lvemedia.nl">LVE Media</a></p>
   </footer>
-  <script src="mock.js" defer></script>
 </body>
 </html>
