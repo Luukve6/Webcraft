@@ -40,6 +40,7 @@ h3 { font-size: 1.1rem; font-weight: 600; }
 .wordmark { font-weight: 650; font-size: 1.35rem; letter-spacing: -0.02em; }
 .wordmark span { color: var(--blue); }
 .brand.small .wordmark { font-size: 1.05rem; }
+.wordmark .cms { font-size: 0.62em; font-weight: 600; letter-spacing: 0.12em; color: inherit; opacity: 0.6; vertical-align: 0.15em; }
 .top-right { display: flex; align-items: center; gap: 22px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lang { display: flex; gap: 6px; }
